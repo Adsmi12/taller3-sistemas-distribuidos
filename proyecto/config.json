@@ -1,0 +1,102 @@
+{
+  "contexto": "Valle de Azapa: paquete turístico",
+  "seccion": "A",
+  "variante": "A4",
+  "clave": "clave-turismo-a",
+  "campos": {
+    "op": "id_reserva",
+    "recursos": "recursos",
+    "solicitante": "turista"
+  },
+  "puertos": {
+    "gateway": 4000,
+    "gateway2": 4010,
+    "balanceador": 4050,
+    "orquestador": 4001
+  },
+  "servicios": [
+    {
+      "id": "guia",
+      "puerto": 4101,
+      "base": "/guias",
+      "ops": {
+        "reservar": "/reservar",
+        "liberar": "/cancelar",
+        "emitir": "/confirmar",
+        "notificar": "/avisar"
+      },
+      "bd": "sql",
+      "capacidad": 3,
+      "recurso": "guía"
+    },
+    {
+      "id": "vehiculo",
+      "puerto": 4102,
+      "base": "/vehiculos",
+      "ops": {
+        "reservar": "/reservar",
+        "liberar": "/cancelar",
+        "emitir": "/confirmar",
+        "notificar": "/avisar"
+      },
+      "bd": "kv",
+      "capacidad": 4,
+      "recurso": "vehículo"
+    },
+    {
+      "id": "alojamiento",
+      "puerto": 4103,
+      "base": "/alojamientos",
+      "ops": {
+        "reservar": "/reservar",
+        "liberar": "/cancelar",
+        "emitir": "/confirmar",
+        "notificar": "/avisar"
+      },
+      "bd": "sql",
+      "capacidad": 3,
+      "recurso": "alojamiento"
+    }
+  ],
+  "pasos": [
+    {
+      "nombre": "reservar al guía",
+      "servicio": 0,
+      "accion": "reservar",
+      "compensa": "liberar"
+    },
+    {
+      "nombre": "reservar el vehículo",
+      "servicio": 1,
+      "accion": "reservar",
+      "compensa": "liberar"
+    },
+    {
+      "nombre": "reservar el alojamiento",
+      "servicio": 2,
+      "accion": "reservar",
+      "compensa": "liberar"
+    },
+    {
+      "nombre": "confirmar el paquete (pivote)",
+      "servicio": 0,
+      "accion": "emitir"
+    },
+    {
+      "nombre": "avisar al turista",
+      "servicio": 1,
+      "accion": "notificar",
+      "reintentable": true
+    }
+  ],
+  "timeout_paso": 2.0,
+  "reintentos_final": 5,
+  "espera_reintento": 0.3,
+  "reintentos_comp": 30,
+  "extra": "lamport",
+  "desfase": [
+    0.8,
+    -1.2,
+    0.3
+  ]
+}
