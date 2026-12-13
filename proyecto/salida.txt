@@ -1,4 +1,4 @@
-Verificacion de Valle de Azapa: paquete turístico  (2026-12-13 17:42:27)
+Verificacion de Valle de Azapa: paquete turístico  (2026-12-13 18:25:46)
 OK    01 todo responde /salud
 OK    02 el gateway rechaza sin clave (401)
 OK    03 el gateway valida el cuerpo (400)
