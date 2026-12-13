@@ -261,7 +261,6 @@ def recuperar():
                 SAGAS[op]['pasos'][evento['paso']]['estado'] = 'COMPENSADO'
             elif tipo == 'fin':
                 SAGAS[op]['estado'] = evento['estado']
-                SAGAS[op]['estado'] = evento['estado']
 
     if ultimo_lamport:
         reloj.recibir(ultimo_lamport)
